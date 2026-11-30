@@ -19,4 +19,6 @@ English versions of the notes in this repo. The originals (outside `en/`) are wr
 - [PostgresQLRelatedAndInJesus](PostgresQLRelatedAndInJesus.md)
 - [RAGRelated](RAGRelated.md)
 - [ResumePostingWorkflow](ResumePostingWorkflow.md)
+- [ThomsonReutersInterviewPrep/Python_基础问答](ThomsonReutersInterviewPrep/Python_基础问答.md)
+- [ThomsonReutersInterviewPrep/例题3_完整面试稿](ThomsonReutersInterviewPrep/例题3_完整面试稿.md)
 - [WorkflowsNote](WorkflowsNote.md)
