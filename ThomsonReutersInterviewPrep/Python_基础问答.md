@@ -392,3 +392,16 @@ def get_top_articles(author, limit):
 | `counts = {}` | 循环前先建空字典 |
 | `for movie in all_movies:` | 一部一部看 |
 | `    counts[movie["Year"]] = counts.get(movie["Year"], 0) + 1` | 这一年的数 +1 |
+
+## 18. 下标从 0 开始 + 范围"包括开头、不包括结尾"
+
+- 下标（index）从 0 开始：第 1 个是 `lst[0]`，第 4 个是 `lst[3]`。
+- `range` 和切片（slicing）都是左闭右开：`range(7, 9)` → 7, 8；`lst[a:b]` 取下标 a 到 b-1，正好 b − a 个；`lst[:n]` 正好前 n 个。
+- 前面不写 = 从开头，后面不写 = 到结尾。切片超出长度不报错，有多少给多少（`lst[10]` 取单个会报 IndexError）。
+
+| 代码 | 说明 |
+|---|---|
+| `lst = ["a", "b", "c", "d", "e"]` | 下标 0–4 |
+| `lst[3:]` | → `['d', 'e']`，从下标 3 到最后 |
+| `lst[:3]` | → `['a', 'b', 'c']`，正好 3 个 |
+| `lst[:10]` | → 全部 5 个，不报错 |
