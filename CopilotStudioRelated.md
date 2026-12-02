@@ -42,3 +42,7 @@ Copilot Studio 是可以直接用 Foundry 里面的 agent 的。其实 Foundry �
 `Knowledge → + Add knowledge → Public websites`
 
 再吐槽一下：这个东西手工做真的是很大的工作量啊。那我确实懂了，为什么另外一位面试官对这个事情一点兴趣都没有了。他对不同 format 来源的 data processing 和 cleaning up 一点兴趣都没有。确实，如果云平台都给包圆了，那它也不是一个需要 worker 去手动做的东西了。
+
+### 注意：Public websites 这个来源靠的是 Bing 索引
+
+稍微注意一下，如果是把一个网站作为它的 source，它其实依靠的是微软 Bing 的索引。如果 Bing 没有收录这个网站，那它就搜不到内容，就只能说不知道。反正就是在线搜的，它的本质还就是一个在线搜。
