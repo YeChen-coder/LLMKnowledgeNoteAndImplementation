@@ -50,3 +50,9 @@ Copilot Studio 是可以直接用 Foundry 里面的 agent 的。其实 Foundry �
 ## 学习笔记 3：Publish 和 Channel
 
 Publish 的话就是右上角有个 **Publish**，然后去选一个 **Channel**。可以选 **Teams and Microsoft 365 Copilot**，也可以把它做成内嵌在自己另外一个网页上的东西。
+
+在 Teams 上的话，有点像 Telegram 的 bot，就是把它当成一个联系人。放在 Microsoft 365 Copilot 的话，它就在 Copilot 的侧边栏上，可以直接去用它。
+
+反正就是：
+
+> The strength of Copilot Studio is distribution: the agents show up right in Teams and Copilot, which employees already use every day. So there is no separate front end needed, and it also inherits AAD (Azure Active Directory, now Microsoft Entra ID) sign-in.
