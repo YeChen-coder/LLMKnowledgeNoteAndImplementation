@@ -31,4 +31,4 @@
 
 Copilot Studio 纯点，真的纯点。里边基本上没有什么 embedding、什么 matching、什么语义这个那个的问题，完全跟这个没有任何关系。我做的过程中基本上 10 分钟就可以来，都不用 10 分钟，纯粹 3 分钟一个 agent，3 分钟一个 agent。
 
-我做的过程中遇到的最大问题就是权限问题。我虽然有 Azure 账号，但是我之前没有开过 Copilot Studio 的 user license，所以光在这个上面就捣鼓了比较长的时间。还有各种权限问题，你这个权限只能是哪个，是 partial 的 region 还是整个 region 的，这个那个。基本上唯一的卡点就是这儿。
+我做的过程中遇到的最大问题就是权限问题。我虽然有 Azure 账号，但是我之前没有开过 Copilot Studio 的 user license，所以光在这个上面就捣鼓了比较长的时间。还有各种权限问题，你这个权限只能是哪个，是单个 environment 的还是整个 tenant 的，这个那个。基本上唯一的卡点就是这儿。
