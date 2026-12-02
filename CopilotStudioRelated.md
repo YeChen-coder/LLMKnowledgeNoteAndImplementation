@@ -12,7 +12,7 @@
 
 哪怕现在各种云平台提供的自动化程度其实已经挺不错了，我对它的理解是：用 Azure 的话你得用到 Azure AI Foundry，用 AWS 的话得用 Bedrock、得用 AgentCore，里面起码得来点代码，然后也得去配置它怎么跟 Lambda 交互、怎么调用它的一些 function，还有各种 skill、各种 MCP，然后数据库要怎么走，文件又得存到 Elastic File System，然后还涉及日志的保存、observability、各种各样的鬼 metric 怎么配置。如果我觉得这些是最基本的，那我对 AI engineer 这个 title 的理解，它不是一个能用低价钱去买的岗位。
 
-但是前些日子投简历的过程中，我发现一些公司确实在招 engineer，title 确实是这么写的，job description 可能没有谈得那么细，但也是一个非常纯正的做 AI、做 workflow、做 RAG、做 agent 的描述，可是他们给的薪资就非常之低。纯属让人觉得要么他们是从一个非常 malicious 的 mindset 去想，就是故意在当前这么一个很糟糕的环境里低价抢人，他们就是想要那种落毛的凤凰……当时我其实就是这个想法。所以我跟招这个职位的企业有点对不上，我不理解为什么他们会觉得这个职位只配得到这么低的价格。
+但是前些日子投简历的过程中，我发现一些公司确实在招 engineer，title 确实是这么写的，job description 可能没有谈得那么细，但也是一个非常纯正的做 AI、做 workflow、做 RAG、做 agent 的描述，可是他们给的薪资就非常之低。纯属让人觉得要么他们是从一个非常 malicious 的 mindset 去想，就是故意在当前这么一个很糟糕的环境里低价抢人，他们就是想要那种落魄的凤凰……当时我其实就是这个想法。所以我跟招这个职位的企业有点对不上，我不理解为什么他们会觉得这个职位只配得到这么低的价格。
 
 但是之后我无意中再去看 Copilot Studio 的内容的时候，我发现也许他们不是这个意思，也许他们不是从这种不好的心态去招人的。还是那句话，不同的 background 让我们的 perspective 实际上是不一样的。哪怕是在这么小、这么明确的一个 JD 里，文字是非常标准的，各种 be familiar with、be professional with，我们对它的解读仍然是不一样的。
 
