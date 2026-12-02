@@ -20,7 +20,7 @@
 
 可是我发现 Copilot Studio 真的是全都包圆了。Copilot Studio 应该跟 AWS 那边的 Amazon Q Business 是站在同样的生态位上的，就是非常之无脑，纯点。那些乱七八糟的来源、预处理完全不用人去干，就是点，这个 website 可以作为来源，那个也可以作为来源。
 
-还有，当我在 JD 里看到各种 workflow、各种 agentic 的时候，我当时想的是，这玩意儿是不是得用一下 PydanticAI，或者得自己给它搞一套 harness 什么的。但没准人家的意思就只是单纯在 copilotstudio.microsoft.com 里边，在 Power Automate 还有可视化的 workflow 配置里边点点就行，是我想多了。
+还有，当我在 JD 里看到各种 workflow、各种 agentic 的时候，我当时想的是，这玩意儿是不是得用一下 Pi agent，或者得自己给它搞一套 harness 什么的。但没准人家的意思就只是单纯在 copilotstudio.microsoft.com 里边，在 Power Automate 还有可视化的 workflow 配置里边点点就行，是我想多了。
 
 我跟你说，这个我实在是懂了。为什么面试的时候，当我说我的文字来源是自动更新的时候，对面面试官一副"你为什么在说这么无聊的东西"的表情。有可能在他们眼里，这个根本都不用配置，不是一个需要额外配置的东西，因为你把网址作为来源一上，这个服务平台本身就会自动给你做。但是我这边真的是做了一个定时的 cron job，真的是定时去拿最新的文档，塞到 S3 里边，然后再做 embedding，走的是这么一个 workflow。
 
