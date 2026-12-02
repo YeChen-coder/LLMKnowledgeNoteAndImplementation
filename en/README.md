@@ -8,6 +8,7 @@ English versions of the notes in this repo. The originals (outside `en/`) are wr
 - [AzureAIFoundryRelated](AzureAIFoundryRelated.md)
 - [ClaudeCodeBlog](ClaudeCodeBlog.md)
 - [CodexHarness+OpenCodex+CodexCli](CodexHarness+OpenCodex+CodexCli.md)
+- [CopilotStudioRelated](CopilotStudioRelated.md)
 - [DataGovernmanceForAIAgent](DataGovernmanceForAIAgent.md)
 - [GraphRag+RagFlow+AWSBedrockChatbot](GraphRag+RagFlow+AWSBedrockChatbot.md)
 - [Guardrails](Guardrails.md)
