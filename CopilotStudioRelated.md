@@ -32,3 +32,13 @@
 Copilot Studio 纯点，真的纯点。里边基本上没有什么 embedding、什么 matching、什么语义这个那个的问题，完全跟这个没有任何关系。我做的过程中基本上 10 分钟就可以来，都不用 10 分钟，纯粹 3 分钟一个 agent，3 分钟一个 agent。
 
 我做的过程中遇到的最大问题就是权限问题。我虽然有 Azure 账号，但是我之前没有开过 Copilot Studio 的 user license，所以光在这个上面就捣鼓了比较长的时间。还有各种权限问题，你这个权限只能是哪个，是单个 environment 的还是整个 tenant 的，这个那个。基本上唯一的卡点就是这儿。
+
+## 学习笔记 2：Copilot Studio 可以直接用 Foundry 里的 agent
+
+Copilot Studio 是可以直接用 Foundry 里面的 agent 的。其实 Foundry 里边的 agent 也不难，也是点点点的事儿。
+
+给它加 knowledge 来源就这么点：
+
+`Knowledge → + Add knowledge → Public websites`
+
+再吐槽一下：这个东西手工做真的是很大的工作量啊。那我确实懂了，为什么另外一位面试官对这个事情一点兴趣都没有了。他对不同 format 来源的 data processing 和 cleaning up 一点兴趣都没有。确实，如果云平台都给包圆了，那它也不是一个需要 worker 去手动做的东西了。
