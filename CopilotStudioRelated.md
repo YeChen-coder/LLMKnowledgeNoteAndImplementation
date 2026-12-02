@@ -46,3 +46,7 @@ Copilot Studio 是可以直接用 Foundry 里面的 agent 的。其实 Foundry �
 ### 注意：Public websites 这个来源靠的是 Bing 索引
 
 稍微注意一下，如果是把一个网站作为它的 source，它其实依靠的是微软 Bing 的索引。如果 Bing 没有收录这个网站，那它就搜不到内容，就只能说不知道。反正就是在线搜的，它的本质还就是一个在线搜。
+
+## 学习笔记 3：Publish 和 Channel
+
+Publish 的话就是右上角有个 **Publish**，然后去选一个 **Channel**。可以选 **Teams and Microsoft 365 Copilot**，也可以把它做成内嵌在自己另外一个网页上的东西。
