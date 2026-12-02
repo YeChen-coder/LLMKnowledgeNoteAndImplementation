@@ -22,6 +22,8 @@ When I see a job description like that, my reading is always that this thing nee
 
 But I found that Copilot Studio really handles all of it. Copilot Studio should sit in the same niche as Amazon Q Business on the AWS side: completely mindless, pure clicking. All the messy sources and preprocessing need no human work at all. You just click: this website can be a source, that one can be a source.
 
+Also, when I saw all the "workflow" and "agentic" stuff in the JDs, my thought was: doesn't this need something like PydanticAI, or building my own harness? But maybe they just meant clicking around inside copilotstudio.microsoft.com, in Power Automate and the visual workflow designer. I was overthinking it.
+
 I'm telling you, now I really get it. Why, in an interview, when I said my text sources update automatically, the interviewer had a "why are you talking about something this boring" face. Maybe in their eyes this doesn't need configuring at all, it isn't something that needs extra setup, because once you add the URL as a source, the platform does it for you automatically. But on my side I really built a scheduled cron job, one that really fetches the latest documents on a schedule, puts them into S3, then does the embedding. That's the workflow I built.
 
 Anyway, in the eyes of some of the people hiring for this role, they just want someone who clicks. Honestly, does clicking really need a human? Why not let Claude Code do the clicking? All the computer use stuff is already pretty good. But it really is only worth 60k, really only worth 60k CAD a year. Now I get what they meant: maybe from the start they never planned any deep customization. Internal or external, they never planned to hire someone who writes code.
