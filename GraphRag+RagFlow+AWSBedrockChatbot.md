@@ -264,3 +264,34 @@ Lambda function, 老朋友了，之前就干过，这个就不在这儿说了。
 <img width="741" height="330" alt="image" src="https://github.com/user-attachments/assets/8596dc52-bbcc-4cf4-9a03-0d4781e12cef" />
 
 <img width="927" height="252" alt="image" src="https://github.com/user-attachments/assets/f8555137-8a93-44a2-a26e-dff9f2dd1870" />
+
+## AgentCore：用户、会话（session）和 microVM 的关系
+
+**一个会话对应一台 microVM（微型虚拟机），不是一个请求一台。**
+
+- 10 个会话 = 10 台，同时跑，不排队
+- 同一个会话里再问 5 句，还是同一台，因为会话 ID 一样，请求会被送回那一台
+- 默认闲置 15 分钟关掉，内存清空；再用同一个会话 ID，会开一台新的
+
+类比 Docker：**Runtime 像 image，microVM 像跑起来的 container。**
+
+**用户和会话怎么对应，是我自己的代码定的。** AWS 只认会话 ID：ID 相同就去同一台，ID 不同就另开一台。
+
+| 代码里怎么给会话 ID | 100 个用户来了 |
+|---|---|
+| 每个用户一个 ID | 100 台 |
+| 每段对话一个 ID | 可能超过 100 台，一个人能开好几段 |
+| 所有人写死同一个 ID | 1 台，大家挤在一起，内存也共用，数据有串的风险 |
+| 不给 ID | AWS 在第一次调用时自动发一个；下次不带上它，就可能又开一台新的 |
+
+例外：新版平台（V2）里，如果调用时带了用户身份，会话会绑定给创建它的那个用户，别人用同一个 ID 会被拒绝。
+
+我的网站是**一个访客 IP 一个会话**，写在 `worker.js` 的 `agent()` 里：
+
+```js
+const session = "visitor-" + await sha256(`clair-chat:${ip}`);
+```
+
+所以同一个 Wi-Fi 下的两个人，IP 相同，会落到同一台。聊天记录是跟着每次请求一起发过去的，不靠那台机器记。我把闲置时间设成了 5 分钟（`app.yaml` 的 `IdleRuntimeSessionTimeout: 300`）。
+
+来源：[AWS 会话文档](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html)
