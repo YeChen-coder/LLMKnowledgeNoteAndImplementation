@@ -201,6 +201,62 @@ MaaPetit 自带的（在 `resource/model/ocr/`）不要直接换，它会检查�
 
 管不到的情况：脚本把物品 3 错认成物品 1，它会直接走下去，AI 没有机会参与。所以关键步骤后面要再检查一次，看是不是真的到了该到的画面。
 
+# 读文章：Your AI Agent Is Slowly Turning Into a DAG
+
+[原文](https://enterprisecontextmanagement.substack.com/p/your-ai-agent-is-slowly-turning-into)，Emanuele Melis，2026-08-26。
+
+看 MaaFramework 的 pipeline 时想到，重试完还是哪个都不像，可以不报 error，去喊 AI 做 reasoning。想看看前人是怎么做的，就找到了这篇。
+
+## DAG
+
+Directed Acyclic /ˌeɪˈsaɪklɪk/ Graph，有向无环图。边有方向，顺着走不会回到走过的点。拓扑排序就是给 DAG 排出执行顺序。工程里常用来表示固定的工作流，节点是步骤，边是依赖关系。
+
+状态机可以有环，比如关掉弹窗再看一遍，DAG 不行。
+
+标题的意思是：agent 跑多了，每次都按同样的顺序调同样的工具，这条路就可以写成固定流程，不用每步都问 AI。
+
+## 三层结构
+
+1. Deterministic backbone：固定流程走正常路，管顺序、重试、状态、权限。
+2. Agentic exception path：规则处理不了的交给 AI，处理完把控制权还给固定流程。这里的 exception 不只是报错，也包括输入对不上格式、信息不全、两边数据冲突。
+3. Human escalation boundary：信息还是不够，或者风险太大，就找人。
+
+## 两种起步方式
+
+| | 做法 | 适合 | 风险 |
+|---|---|---|---|
+| Agent-first | 先全交给 AI，再把稳定的部分抽成代码 | 流程还没摸清楚 | 一直往 prompt 里加东西，没人去抽 |
+| Tool-first | 先写固定流程，代码处理不了的地方才加 AI | 流程已经清楚，或者要求可靠 | 还没弄懂流程就写死了 |
+
+两种最后会走到同一个结构。在 MaaFramework 里加 AI 属于 tool-first。
+
+## 要不要用 AI，看四个问题
+
+1. 路径能预测吗？能就写成固定流程。
+2. 结果能用规则检查吗？能就用代码检查。
+3. 代码够用吗？够用就不调 AI。
+4. AI 这一段有边界吗？能用哪些工具、什么时候交回控制权、什么时候找人，都要写明。
+
+## 读完之后的理解
+
+作者没有说 agentic system 变成 deterministic workflow 是坏事，他是认可的，原文说这是 useful progress。他担心的是路已经走熟了，还一直让 AI 管每一步。
+
+LLM 的 sweet spot 在 the edge of the code，也就是代码不好处理的地方。一开始很难把所有东西都 formalize，因为 the team don't know what they don't know。
+
+Agent-first：先让 agent 做所有事，然后会发现有些过程一直在重复。要看 trace（每次运行实际调了什么工具、什么顺序），prompt 只能当线索。找到固定的 trace，就写成 deterministic workflow，不要继续留在 prompt 里。
+
+Tool-first：从工具开始写固定代码。实际场景通常比团队一开始想的多，想用代码处理所有 corner case，规则会越堆越多，很难维护。写不下去的那个点就是该放 LLM 的地方，它处理完再交回给代码。
+
+Validation：能用固定规则检查的，就用固定规则，不要再找一个 LLM 来查，那样只会多一层随机性。要判断意思对不对、内容全不全的时候，才适合用 LLM 检查。
+
+三层结构那张图这样看：
+
+1. 蓝色的固定流程跑完，到菱形判断。
+2. 正常就走绿线，回到开头等下一次。
+3. 有例外就走橙线给 AI，AI 处理不了再给人，人处理完回到固定流程。
+
+图里没画 AI 处理完直接回固定流程的线，正文里是有这一步的。
+
 # 跟 exception handler 同一级的老概念
 
 这些词可以当咒语用：跟 AI 说出名字，它就知道对应的整套设计，不用逐条解释。
